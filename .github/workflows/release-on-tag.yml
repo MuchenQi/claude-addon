@@ -11,8 +11,6 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      CUSTOM_TRANSJS: ${{ vars.CUSTOM_TRANSJS }}
 
     steps:
       - name: Checkout repository
@@ -27,13 +25,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build project
-        run: npm run build
+      - name: Test
+        run: npm test
 
-      - name: Package dist directory
-        run: |
-          cd dist
-          zip -r ../gemini-addon-${{ github.ref_name }}.zip .
+      - name: Build and package
+        run: npm run package
 
       - name: Create GitHub Release and upload asset
         uses: softprops/action-gh-release@v2
@@ -41,4 +37,4 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
           generate_release_notes: true
-          files: gemini-addon-${{ github.ref_name }}.zip
+          files: release/*.zip

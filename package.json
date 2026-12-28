@@ -1,10 +1,10 @@
 {
-  "name": "gemini-addon",
-  "title": "Gemini",
-  "description": "Google's gemini support for Translator++.",
+  "name": "claude-api",
+  "title": "Claude",
+  "description": "Anthropic Claude (Messages API) as a Translator++ engine: batched rows, glossary/voice notes, control-code protection.",
   "icon": "icon.png",
   "author": {
-    "name": "github.com/rafael-vasconcellos"
+    "name": "Claude fork of github.com/rafael-vasconcellos/gemini-addon"
   },
   "version": "1.0.0",
   "main": "main.js",
@@ -12,23 +12,20 @@
   "load": [
     "main.js"
   ],
+  "private": true,
   "scripts": {
-    "build": "tsc && node esbuild.config.mjs && tsc-alias",
-    "declare": "tsc ./src/Engine/custom.ts --declaration --emitDeclarationOnly",
-    "test": "tsc --noEmit"
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs --zip",
+    "typecheck": "tsc",
+    "test": "tsc && node scripts/test.mjs"
   },
-  "keywords": [],
   "license": "MIT",
-  "devDependencies": {
-    "@types/node": "^22.19.17",
-    "axios": "^1.22.0",
-    "dotenv": "^17.4.2",
-    "esbuild": "^0.28.1",
-    "tsc-alias": "^1.8.16",
-    "typescript": "^6.0.0"
-  },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
-    "jsonrepair": "^3.10.0"
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
   }
 }
